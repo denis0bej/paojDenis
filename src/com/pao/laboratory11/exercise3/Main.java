@@ -1,4 +1,4 @@
-package com.pao.laboratory11.exercise3;
+package src.com.pao.laboratory11.exercise3;
 
 public class Main {
     public static void main(String[] args) {

@@ -1,4 +1,4 @@
-package com.pao.laboratory11.exercise1;
+package src.com.pao.laboratory11.exercise1;
 
 import com.pao.test.IOTest;
 

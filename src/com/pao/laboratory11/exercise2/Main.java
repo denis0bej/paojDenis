@@ -1,4 +1,4 @@
-package com.pao.laboratory11.exercise2;
+package src.com.pao.laboratory11.exercise2;
 
 import java.io.BufferedReader;
 import java.io.IOException;

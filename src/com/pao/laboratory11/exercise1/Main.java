@@ -1,4 +1,4 @@
-package com.pao.laboratory11.exercise1;
+package src.com.pao.laboratory11.exercise1;
 
 // Imports for command parsing and in-memory ranking/lookup structures.
 import java.io.BufferedReader;
@@ -12,6 +12,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public class Main {
     private static final Set<String> HIGH_RISK_COUNTRIES =
@@ -26,6 +28,15 @@ public class Main {
         CHANNEL_SCORE.put("POS", 5);
         CHANNEL_SCORE.put("ATM", 0);
     }
+
+    private static final Predicate<Transaction> amountOverThreshold =
+            tx -> tx.amount >= 1000.0;
+
+    private static final Predicate<Transaction> countryInRisk =
+            tx -> HIGH_RISK_COUNTRIES.contains(tx.country);
+
+    private static final Predicate<Transaction> channelSuspicious =
+            tx -> tx.channel.equals("WEB") || tx.channel.equals("APP") || tx.channel.equals("CRYPTO");
 
     private static final Comparator<Transaction> BY_RISK_DESC_THEN_ID_ASC =
             Comparator.comparingInt(Main::riskScore).reversed().thenComparingInt(t -> t.id);
@@ -106,19 +117,15 @@ public class Main {
 
                 case "LIST_FLAGGED":
                     // Build flagged view and keep deterministic ordering for tests.
-                    List<Transaction> flagged = new ArrayList<>();
-                    for (Transaction t : all) {
-                        if (isFlagged(t)) {
-                            flagged.add(t);
-                        }
-                    }
-                    flagged.sort(BY_RISK_DESC_THEN_ID_ASC);
+                    List<Transaction> flagged = all.stream()
+                            .filter(t -> isFlagged(t))
+                            .sorted(BY_RISK_DESC_THEN_ID_ASC)
+                            .collect(Collectors.toList());
+
                     if (flagged.isEmpty()) {
                         System.out.println("NONE");
                     } else {
-                        for (Transaction t : flagged) {
-                            System.out.println(formatRiskLine(t));
-                        }
+                        flagged.forEach(t -> System.out.println(formatRiskLine(t)));
                     }
                     break;
 
