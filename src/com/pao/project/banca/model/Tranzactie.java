@@ -17,6 +17,14 @@ public final class Tranzactie {
         this.dataTimp = LocalDateTime.now();
     }
 
+    public Tranzactie(String idTranzactie, String ibanSursa, String ibanDestinatie, double suma, LocalDateTime dataTimp) {
+        this.idTranzactie = idTranzactie;
+        this.ibanSursa = ibanSursa;
+        this.ibanDestinatie = ibanDestinatie;
+        this.suma = suma;
+        this.dataTimp = dataTimp;
+    }
+
     public String getIdTranzactie() { return idTranzactie; }
     public String getIbanSursa() { return ibanSursa; }
     public String getIbanDestinatie() { return ibanDestinatie; }

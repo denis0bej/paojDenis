@@ -1,18 +1,15 @@
 package com.pao.project.banca.service;
 
 import com.pao.project.banca.model.Card;
-import java.util.HashMap;
-import java.util.Map;
+import com.pao.project.banca.repository.CardRepository;
 
 public class CardService {
     private static CardService instance;
 
-    // Folosim un Map pentru a indexa cardurile după numărul lor (Cerința 2.2)
-    private Map<String, Card> carduriEmise = new HashMap<>();
+    private final CardRepository cardRepository = new CardRepository();
+    private final AuditService audit = AuditService.getInstance();
 
-    private CardService() {
-        // Constructor privat pentru Singleton
-    }
+    private CardService() {}
 
     public static CardService getInstance() {
         if (instance == null) {
@@ -21,44 +18,40 @@ public class CardService {
         return instance;
     }
 
-    // 1. Adaugă (Emite card)
     public void emiteCard(String numarCard, String ibanAtasat) {
-        if (carduriEmise.containsKey(numarCard)) {
-            System.out.println("Eroare: Cardul cu numărul " + numarCard + " există deja!");
+        if (cardRepository.findById(numarCard).isPresent()) {
+            System.out.println("Eroare: Cardul cu numarul " + numarCard + " exista deja!");
             return;
         }
-        Card cardNou = new Card(numarCard, ibanAtasat);
-        carduriEmise.put(numarCard, cardNou);
+        cardRepository.save(new Card(numarCard, ibanAtasat));
+        audit.log("emite_card");
         System.out.println("Card emis cu succes: " + numarCard + " pentru contul " + ibanAtasat);
     }
 
-    // 2. Caută după ID (Număr card)
     public Card gasesteCard(String numarCard) {
-        if (!carduriEmise.containsKey(numarCard)) {
-            throw new RuntimeException("Cardul cu numărul " + numarCard + " nu a fost găsit!");
-        }
-        return carduriEmise.get(numarCard);
+        audit.log("gaseste_card");
+        return cardRepository.findById(numarCard)
+                .orElseThrow(() -> new RuntimeException("Cardul cu numarul " + numarCard + " nu a fost gasit!"));
     }
 
-    // 3. Șterge (Anulează/Blochează card)
     public void anuleazaCard(String numarCard) {
-        if (carduriEmise.containsKey(numarCard)) {
-            carduriEmise.remove(numarCard);
-            System.out.println("Cardul " + numarCard + " a fost anulat/șters din sistem.");
-        } else {
-            System.out.println("Eroare la anulare: Cardul " + numarCard + " nu există!");
+        if (cardRepository.findById(numarCard).isEmpty()) {
+            System.out.println("Eroare la anulare: Cardul " + numarCard + " nu exista!");
+            return;
         }
+        cardRepository.delete(numarCard);
+        audit.log("anuleaza_card");
+        System.out.println("Cardul " + numarCard + " a fost anulat/sters din sistem.");
     }
 
-    // 4. Listează toate
     public void afiseazaToateCardurile() {
+        audit.log("afiseaza_carduri");
         System.out.println("--- Lista Carduri Emise ---");
-        if (carduriEmise.isEmpty()) {
-            System.out.println("Nu există carduri emise.");
+        var carduri = cardRepository.findAll();
+        if (carduri.isEmpty()) {
+            System.out.println("Nu exista carduri emise.");
         } else {
-            for (Card c : carduriEmise.values()) {
-                System.out.println(c);
-            }
+            carduri.forEach(System.out::println);
         }
     }
 }

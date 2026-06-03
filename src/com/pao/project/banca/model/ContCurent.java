@@ -10,4 +10,6 @@ public class ContCurent extends ContBancar {
 
     @Override
     public String getTipCont() { return "CONT_CURENT"; }
+
+    public double getLimitaOverdraft() { return limitaOverdraft; }
 }

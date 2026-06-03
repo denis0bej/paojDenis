@@ -14,6 +14,16 @@ public class Card {
         this.dataExpirare = LocalDate.now().plusYears(4);
     }
 
+    public Card(String numarCard, String ibanAtasat, LocalDate dataExpirare) {
+        this.numarCard = numarCard;
+        this.ibanAtasat = ibanAtasat;
+        this.dataExpirare = dataExpirare;
+    }
+
+    public String getNumarCard() { return numarCard; }
+    public String getIbanAtasat() { return ibanAtasat; }
+    public LocalDate getDataExpirare() { return dataExpirare; }
+
     @Override
     public String toString() {
         return "Card{" + "numar='" + numarCard + '\'' + ", expira=" + dataExpirare + '}';

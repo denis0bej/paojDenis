@@ -1,7 +1,7 @@
 package com.pao.project.banca.model;
 
 public class ContEconomii extends ContBancar {
-    private double rataDobanda; // De exemplu, 0.05 pentru o dobândă de 5%
+    private double rataDobanda; // De exemplu, 0.05 pentru o dobanda de 5%
 
     public ContEconomii(String iban, Client titular, double rataDobanda) {
         super(iban, titular);
@@ -13,17 +13,17 @@ public class ContEconomii extends ContBancar {
         return "CONT_ECONOMII";
     }
 
-    // Metodă specifică doar contului de economii
+    // Metoda specifica doar contului de economii
     public void adaugaDobanda() {
         if (sold > 0) {
             double valoareDobanda = this.sold * rataDobanda;
-            // Ne folosim de metoda deja implementată în clasa de bază ContBancar
+            // Ne folosim de metoda deja implementata in clasa de baza ContBancar
             this.depunere(valoareDobanda);
-            System.out.println("Dobândă adăugată: " + valoareDobanda + " pentru contul " + iban);
+            System.out.println("Dobanda adaugata: " + valoareDobanda + " pentru contul " + iban);
         }
     }
 
-    // Getteri și setteri specifici
+    // Getteri si setteri specifici
     public double getRataDobanda() {
         return rataDobanda;
     }

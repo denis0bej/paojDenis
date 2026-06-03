@@ -50,4 +50,6 @@ public abstract class ContBancar {
     public double getSold() { return sold; }
     public Client getTitular() { return titular; }
     public List<Tranzactie> getIstoricTranzactii() { return istoricTranzactii; }
+
+    public void setSold(double sold) { this.sold = sold; }
 }
